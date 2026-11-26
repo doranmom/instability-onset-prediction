@@ -12,7 +12,7 @@
                  the end of the study period) with 5-fold product-grouped CV and random forests fitted to at-risk rows.
 Run after run_all:  python -m onset.additional_analyses [hist talg boot robust]
 """
-import os, sys, json, time, itertools
+import os, re, sys, json, time, itertools
 from collections import Counter
 import numpy as np, pandas as pd
 from sklearn.model_selection import GroupKFold
@@ -237,7 +237,7 @@ def step_robust():
                ('First-ever onset', 0.20, 'onset', 1, 'first')]
     panels, rows = {}, []
     for lab_, th, col, h, elig in configs:
-        ckf = os.path.join(ck, lab_.replace(' ', '_').replace('/', '') + '.pkl')
+        ckf = os.path.join(ck, re.sub(r'[^A-Za-z0-9.=_-]+', '_', lab_) + '.pkl')   # portable file name
         if os.path.exists(ckf):
             r = pd.read_pickle(ckf)
         else:
