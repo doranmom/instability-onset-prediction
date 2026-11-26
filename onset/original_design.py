@@ -89,7 +89,7 @@ def table_s5(dfl, dff, fc):
     ap, au, _, _ = cv(dff, fc)
     rows = [dict(horizon=1, at_risk=int(dfl['at_risk'].sum()),
                  event_rate=round(dfl['onset'].sum() / dfl['at_risk'].sum() * 100, 2),
-                 AUPRC=f'{ap.mean():.3f} ± {ap.std(ddof=1):.3f}', AUROC=f'{au.mean():.3f} ± {au.std(ddof=1):.3f}')]
+                 AUPRC=f'{ap.mean():.3f} ± {ap.std():.3f}', AUROC=f'{au.mean():.3f} ± {au.std():.3f}')]
     key = dfl.sort_values(['prod_cd', 'period'])
     g = key.groupby('prod_cd')['shortage']
     key = key[['prod_cd', 'period']].assign(**{f'u{h}': g.shift(-h).values for h in (2, 3)})
