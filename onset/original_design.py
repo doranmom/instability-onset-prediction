@@ -71,7 +71,7 @@ def figure_s4(dff, fc):
     res.to_csv(os.path.join(OUT, 'FigureS4_curve.csv'), index=False)
     json.dump(dict(ranking=order, importance=[float(v) for v in imp], selected_k=sel_k, selected=order[:sel_k]),
               open(os.path.join(OUT, 'FigureS4_selection.json'), 'w'), indent=1)
-    fig, ax = plt.subplots(figsize=(9, 4.6))
+    fig, ax = plt.subplots(figsize=(9, 5))
     ax.errorbar(res['k'], res['AUPRC_mean'], yerr=res['AUPRC_sd'], marker='o', color=NAVY, capsize=3, lw=1.8)
     ax.axhline(res.loc[best, 'AUPRC_mean'], ls=':', color=RED, lw=1)
     ax.axvline(sel_k, ls='--', color=RED, lw=1.5, label=f'selected: {sel_k} features (within 1 SD of best)')

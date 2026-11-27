@@ -79,11 +79,13 @@ def main():
     for i, (s, d) in enumerate(zip(sv, dv)):
         ax[2].text(i - w / 2, s + 1, f'{s:.0f}', ha='center', fontsize=8)
         ax[2].text(i + w / 2, d + 1, f'{d:.0f}', ha='center', fontsize=8)
-    ax[2].set_xticks(xx); ax[2].set_xticklabels(['derived\n(supply-involved)', 'reported causes\n(Frontiers 2026)'],
+    ax[2].set_xticks(xx); ax[2].set_xticklabels(['Derived\n(supply-involved)', 'KMFDS reported\n(Frontiers 2026)'],
                                                 fontsize=8)
     ax[2].set_ylim(0, 100); ax[2].set_ylabel('% of events'); ax[2].set_title('C. Mechanism split matches reported causes')
     ax[2].legend(fontsize=8)
-    fig.tight_layout(); save(fig, 'FigureS1')
+    fig.suptitle('Supplementary Figure 1.  Construct validity of the instability outcome',
+                 fontsize=11, y=1.02, fontweight='bold')
+    fig.tight_layout(rect=[0, 0, 1, 0.96]); save(fig, 'FigureS1')
 
 
 if __name__ == '__main__':
